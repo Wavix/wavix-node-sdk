@@ -201,6 +201,7 @@ export * from "./WhatsAppMessageStatusEventData.js";
 export * from "./WhatsAppMessagesGroupEvent.js";
 export * from "./WhatsAppMessageTemplate.js";
 export * from "./WhatsAppProblem.js";
+export * from "./WhatsAppProblemError.js";
 export * from "./WhatsAppSendAudioContent.js";
 export * from "./WhatsAppSendButtons.js";
 export * from "./WhatsAppSendButtonsContent.js";

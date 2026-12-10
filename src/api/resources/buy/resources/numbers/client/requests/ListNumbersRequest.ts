@@ -4,7 +4,8 @@
  * @example
  *     {
  *         country_id: 1,
- *         city_id: 1
+ *         city_id: 1,
+ *         per_page: 25
  *     }
  */
 export interface ListNumbersRequest {

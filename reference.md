@@ -3949,7 +3949,8 @@ Returns a paginated list of phone numbers available for purchase in the specifie
 ```typescript
 await client.buy.numbers.list({
     country_id: 1,
-    city_id: 1
+    city_id: 1,
+    per_page: 25
 });
 
 ```

@@ -36,7 +36,8 @@ export class NumbersClient {
      * @example
      *     await client.buy.numbers.list({
      *         country_id: 1,
-     *         city_id: 1
+     *         city_id: 1,
+     *         per_page: 25
      *     })
      */
     public list(

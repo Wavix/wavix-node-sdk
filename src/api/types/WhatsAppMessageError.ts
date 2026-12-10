@@ -20,6 +20,7 @@ export interface WhatsAppMessageError {
      * - `SERVICE_UNAVAILABLE` — The provider was unavailable and couldn't take the message. Sending it again later can help.
      * - `MESSAGE_EXPIRED` — The message expired before it was delivered.
      * - `DELIVERY_FAILED` — The message wasn't delivered, and the cause isn't one of the other codes.
+     * - `DESTINATION_NOT_PRICED` — Messages to this country aren't priced for your account. Contact Wavix support.
      */
     code: WhatsAppMessageError.Code;
     /**
@@ -45,6 +46,9 @@ export interface WhatsAppMessageError {
      * - `MEDIA_UNSUPPORTED` — With `DELIVERY_FAILED`. WhatsApp doesn't support the media file or its format.
      * - `MEDIA_INVALID` — With `DELIVERY_FAILED`. The media file couldn't be read or uploaded.
      * - `CONTENT_BLOCKED` — With `DELIVERY_FAILED`. WhatsApp blocked the content for a policy violation.
+     * - `CONTACT_VALUE_MISSING` — With `INVALID_TEMPLATE_PARAMETERS`. The contact has no value for one of the template's variables.
+     * - `CAROUSEL_CARD_TEXT_TOO_LONG` — With `INVALID_TEMPLATE_PARAMETERS`. Carousel card text is too long
+     * - `MESSAGE_TEXT_TOO_LONG` — With `INVALID_TEMPLATE_PARAMETERS`. Message text is too long
      */
     subcode?: (string | null) | undefined;
     /** Short explanation for people, from the most specific of `subcode` and `code`. The text can change, so base your logic on `code`, `subcode`, and `action` instead. */
@@ -79,6 +83,7 @@ export namespace WhatsAppMessageError {
      * - `SERVICE_UNAVAILABLE` — The provider was unavailable and couldn't take the message. Sending it again later can help.
      * - `MESSAGE_EXPIRED` — The message expired before it was delivered.
      * - `DELIVERY_FAILED` — The message wasn't delivered, and the cause isn't one of the other codes.
+     * - `DESTINATION_NOT_PRICED` — Messages to this country aren't priced for your account. Contact Wavix support.
      */
     export const Code = {
         RecipientNotOnWhatsapp: "RECIPIENT_NOT_ON_WHATSAPP",
@@ -94,6 +99,7 @@ export namespace WhatsAppMessageError {
         ServiceUnavailable: "SERVICE_UNAVAILABLE",
         MessageExpired: "MESSAGE_EXPIRED",
         DeliveryFailed: "DELIVERY_FAILED",
+        DestinationNotPriced: "DESTINATION_NOT_PRICED",
     } as const;
     export type Code = (typeof Code)[keyof typeof Code];
     /**

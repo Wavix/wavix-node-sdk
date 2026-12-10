@@ -15,4 +15,52 @@ export interface WhatsAppSendTemplate {
     header?: Wavix.WhatsAppSendTemplateHeader | undefined;
     /** Dynamic values for the template's `buttons` component, one entry per button, matching the template's button order. Each entry accepts only the fields its `type` uses. */
     buttons?: Wavix.WhatsAppSendTemplateButton[] | undefined;
+    /** Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`. */
+    carousel?: WhatsAppSendTemplate.Carousel | undefined;
+}
+
+export namespace WhatsAppSendTemplate {
+    /**
+     * Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`.
+     */
+    export interface Carousel {
+        /** The cards of the carousel. */
+        cards: Carousel.Cards.Item[];
+    }
+
+    export namespace Carousel {
+        export type Cards = Cards.Item[];
+
+        export namespace Cards {
+            export interface Item {
+                /** HTTPS link to the card's image or video, matching the format of the template's card header. A video must be an MP4. */
+                media_url: string;
+                /** Values substituted into the card body's `{{n}}` placeholders, in order. */
+                placeholders?: string[] | undefined;
+                /** Values for the card's URL buttons that end in a variable, in the card's button order. Quick-reply, phone and fixed-link buttons take no value. */
+                buttons?: Item.Buttons.Item[] | undefined;
+            }
+
+            export namespace Item {
+                export type Buttons = Buttons.Item[];
+
+                export namespace Buttons {
+                    export interface Item {
+                        /** Button type. Only `url` takes a value. */
+                        type: Item.Type;
+                        /** Value appended to the button's link. */
+                        parameter: string;
+                    }
+
+                    export namespace Item {
+                        /** Button type. Only `url` takes a value. */
+                        export const Type = {
+                            Url: "url",
+                        } as const;
+                        export type Type = (typeof Type)[keyof typeof Type];
+                    }
+                }
+            }
+        }
+    }
 }

@@ -29,7 +29,7 @@ describe("NumbersClient", () => {
                     domestic_cli: false,
                 },
             ],
-            pagination: { current_page: 1, per_page: 50, total: 1, total_pages: 1 },
+            pagination: { current_page: 1, per_page: 25, total: 1, total_pages: 1 },
         };
 
         server
@@ -43,6 +43,7 @@ describe("NumbersClient", () => {
         const response = await client.buy.numbers.list({
             country_id: 1,
             city_id: 1,
+            per_page: 25,
         });
         expect(response).toEqual(rawResponseBody);
     });

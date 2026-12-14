@@ -24,7 +24,7 @@ export namespace WhatsAppSendTemplate {
      * Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`.
      */
     export interface Carousel {
-        /** The cards of the carousel. */
+        /** The cards of the carousel. A quick reply tap returns `card-<k>-button-<j>` in `content.button_reply.id`: card, then button among all of the card's buttons, both from 1. */
         cards: Carousel.Cards.Item[];
     }
 
@@ -33,7 +33,7 @@ export namespace WhatsAppSendTemplate {
 
         export namespace Cards {
             export interface Item {
-                /** HTTPS link to the card's image or video, matching the format of the template's card header. A video must be an MP4. */
+                /** HTTPS link to the card's image (JPG or PNG, up to 5 MB) or video (MP4, up to 16 MB), matching the template's card header. WhatsApp checks the file when the message is sent. */
                 media_url: string;
                 /** Values substituted into the card body's `{{n}}` placeholders, in order. */
                 placeholders?: string[] | undefined;

@@ -307,34 +307,18 @@ export class MessagesClient {
 
     /**
      * Streams matching SMS and MMS messages as newline-delimited JSON (NDJSON), one message per line, for bulk export.
-     *
-     * @param {Wavix.smsAndMms.ListAllMessagesRequest} request
-     * @param {MessagesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Wavix.UnauthorizedError}
-     * @throws {@link Wavix.ForbiddenError}
-     *
-     * @example
-     *     await client.smsAndMms.messages.listAll({
-     *         sent_after: "2023-04-10T00:00:00",
-     *         sent_before: "2023-04-13T23:59:59",
-     *         type: "outbound",
-     *         from: "15072429497",
-     *         to: "16419252149",
-     *         tag: "campaignX"
-     *     })
      */
     public listAll(
         request: Wavix.smsAndMms.ListAllMessagesRequest,
         requestOptions?: MessagesClient.RequestOptions,
-    ): core.HttpResponsePromise<string> {
+    ): core.HttpResponsePromise<core.Stream<Wavix.Message>> {
         return core.HttpResponsePromise.fromPromise(this.__listAll(request, requestOptions));
     }
 
     private async __listAll(
         request: Wavix.smsAndMms.ListAllMessagesRequest,
         requestOptions?: MessagesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<string>> {
+    ): Promise<core.WithRawResponse<core.Stream<Wavix.Message>>> {
         const {
             sent_after: sentAfter,
             sent_before: sentBefore,
@@ -361,7 +345,7 @@ export class MessagesClient {
             this._options?.headers,
             requestOptions?.headers,
         );
-        const _response = await core.fetcher({
+        const _response = await core.fetcher<ReadableStream>({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
@@ -375,6 +359,7 @@ export class MessagesClient {
                 .addMany(_queryParams)
                 .mergeAdditional(requestOptions?.queryParams)
                 .build(),
+            responseType: "streaming",
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -382,7 +367,18 @@ export class MessagesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as string, rawResponse: _response.rawResponse };
+            return {
+                data: new core.Stream({
+                    stream: _response.body,
+                    parse: (data) => data as any,
+                    signal: requestOptions?.abortSignal,
+                    eventShape: {
+                        type: "json",
+                        messageTerminator: "\n",
+                    },
+                }),
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

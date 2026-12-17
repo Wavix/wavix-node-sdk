@@ -4,7 +4,7 @@
  * A tap on a quick reply button, returned in `content.button_reply` of a `whatsapp.message.received` event. For a carousel card the `id` is `card-<k>-button-<j>`: the card, then the button among all the card's buttons, link buttons included, both from 1, such as `card-2-button-1`.
  */
 export interface WhatsAppInboundButtonReply {
-    /** ID of the tapped button: the `id` or `parameter` you sent, or `card-<k>-button-<j>` for a carousel card's quick reply. Match on it, not on `title`. */
+    /** ID of the tapped button: the `id` or `parameter` you sent, or `card-<k>-button-<j>` for a carousel card's quick reply. Match on it, not on `title`. For a quick reply button whose payload Wavix set on a campaign message, `id` is the button label, because the value that identifies the campaign recipient is reserved for Wavix and is not passed on. */
     id: string;
     /** Label of the button the contact tapped. */
     title: string;

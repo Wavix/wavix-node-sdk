@@ -485,37 +485,18 @@ export class CdrsClient {
 
     /**
      * Streams matching call detail records as newline-delimited JSON (NDJSON), one record per line, for bulk export.
-     *
-     * @param {Wavix.ListAllCdrsRequest} request
-     * @param {CdrsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Wavix.UnauthorizedError}
-     * @throws {@link Wavix.ForbiddenError}
-     *
-     * @example
-     *     await client.cdrs.listAll({
-     *         from: "2023-01-01",
-     *         to: "2023-09-01",
-     *         type: "received",
-     *         from_search: "13524815863",
-     *         to_search: "12565378257",
-     *         sip_trunk: "12321",
-     *         uuid: "99df5ffd-962a-410f-bcce-d08f1f7f328c",
-     *         page: 1,
-     *         per_page: 25
-     *     })
      */
     public listAll(
         request: Wavix.ListAllCdrsRequest,
         requestOptions?: CdrsClient.RequestOptions,
-    ): core.HttpResponsePromise<string> {
+    ): core.HttpResponsePromise<core.Stream<Wavix.Cdr>> {
         return core.HttpResponsePromise.fromPromise(this.__listAll(request, requestOptions));
     }
 
     private async __listAll(
         request: Wavix.ListAllCdrsRequest,
         requestOptions?: CdrsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<string>> {
+    ): Promise<core.WithRawResponse<core.Stream<Wavix.Cdr>>> {
         const {
             from: from_,
             to,
@@ -546,7 +527,7 @@ export class CdrsClient {
             this._options?.headers,
             requestOptions?.headers,
         );
-        const _response = await core.fetcher({
+        const _response = await core.fetcher<ReadableStream>({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
@@ -560,6 +541,7 @@ export class CdrsClient {
                 .addMany(_queryParams)
                 .mergeAdditional(requestOptions?.queryParams)
                 .build(),
+            responseType: "streaming",
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -567,7 +549,18 @@ export class CdrsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as string, rawResponse: _response.rawResponse };
+            return {
+                data: new core.Stream({
+                    stream: _response.body,
+                    parse: (data) => data as any,
+                    signal: requestOptions?.abortSignal,
+                    eventShape: {
+                        type: "json",
+                        messageTerminator: "\n",
+                    },
+                }),
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

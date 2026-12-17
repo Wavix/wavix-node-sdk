@@ -84,19 +84,25 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 3.72.3
-current_generation: 02370b8bd58548d94b775fae8d33a638dac37c9b
+  - commit_sha: 503a90d1d2b930e5b2e22b67019eb33950838c8a
+    tree_hash: 9af5d09c58380c4a744a26b4211f87f47d6e30ed
+    timestamp: 2026-12-17T06:37:36.771Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.72.3
+current_generation: 503a90d1d2b930e5b2e22b67019eb33950838c8a
 patches:
   - id: patch-f223b3fa
     content_hash: sha256:2a4776017cae391f4d523ae55bab9386844ed22fb02625c1ebb87a0946a00bd8
     original_commit: f223b3fa9684c640c7596adf2052184b53c69b44
     original_message: Fix repository.url case for npm provenance
     original_author: Nikolay Makarov <n.makarov@wavix.com>
-    base_generation: 02370b8bd58548d94b775fae8d33a638dac37c9b
+    base_generation: 503a90d1d2b930e5b2e22b67019eb33950838c8a
     files:
       - package.json
     patch_content: |
       diff --git a/package.json b/package.json
-      index 9da7bdd..5c494df 100644
+      index 4e1e079..8c1069a 100644
       --- a/package.json
       +++ b/package.json
       @@ -4,7 +4,7 @@
@@ -112,7 +118,7 @@ patches:
       package.json: |
         {
             "name": "wavix-node-sdk",
-            "version": "3.4.1",
+            "version": "3.5.0",
             "private": false,
             "repository": {
                 "type": "git",

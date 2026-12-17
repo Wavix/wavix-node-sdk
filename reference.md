@@ -1538,7 +1538,7 @@ await client.cdrs.get({
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="/src/api/resources/cdrs/client/Client.ts">listAll</a>({ ...params }) -> string</code></summary>
+<details><summary><code>client.cdrs.<a href="/src/api/resources/cdrs/client/Client.ts">listAll</a>({ ...params }) -> core.Stream&lt;Wavix.Cdr&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1565,7 +1565,7 @@ Streams matching call detail records as newline-delimited JSON (NDJSON), one rec
 <dd>
 
 ```typescript
-await client.cdrs.listAll({
+const response = await client.cdrs.listAll({
     from: "2023-01-01",
     to: "2023-09-01",
     type: "received",
@@ -1576,6 +1576,9 @@ await client.cdrs.listAll({
     page: 1,
     per_page: 25
 });
+for await (const item of response) {
+    console.log(item);
+}
 
 ```
 </dd>
@@ -5187,7 +5190,7 @@ await client.smsAndMms.messages.get({
 </dl>
 </details>
 
-<details><summary><code>client.smsAndMms.messages.<a href="/src/api/resources/smsAndMms/resources/messages/client/Client.ts">listAll</a>({ ...params }) -> string</code></summary>
+<details><summary><code>client.smsAndMms.messages.<a href="/src/api/resources/smsAndMms/resources/messages/client/Client.ts">listAll</a>({ ...params }) -> core.Stream&lt;Wavix.Message&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5214,7 +5217,7 @@ Streams matching SMS and MMS messages as newline-delimited JSON (NDJSON), one me
 <dd>
 
 ```typescript
-await client.smsAndMms.messages.listAll({
+const response = await client.smsAndMms.messages.listAll({
     sent_after: "2023-04-10T00:00:00",
     sent_before: "2023-04-13T23:59:59",
     type: "outbound",
@@ -5222,6 +5225,9 @@ await client.smsAndMms.messages.listAll({
     to: "16419252149",
     tag: "campaignX"
 });
+for await (const item of response) {
+    console.log(item);
+}
 
 ```
 </dd>

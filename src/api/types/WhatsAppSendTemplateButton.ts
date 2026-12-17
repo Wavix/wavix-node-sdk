@@ -17,7 +17,7 @@ export interface WhatsAppSendTemplateButton {
      * - `voice_call` — Starts a voice call. Accepts `call_validity_period` and `call_context_payload`.
      */
     type: WhatsAppSendTemplateButton.Type;
-    /** Dynamic value of a `quick_reply`, `url`, or `copy_code` button. Required for those types. */
+    /** Dynamic value of a `quick_reply`, `url`, or `copy_code` button. Required for those types. A `quick_reply` value must not begin with `wvx-ct:`, a prefix reserved for campaign buttons; such a request is rejected. */
     parameter?: string | undefined;
     /** Flow token of a `flow` button. */
     flow_token?: string | undefined;

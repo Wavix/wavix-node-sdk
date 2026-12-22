@@ -3,9 +3,9 @@
 import type * as Wavix from "../index.js";
 
 export interface SendMessagesResponse {
-    /** Mobile carrier fees in USD. */
+    /** Mobile carrier fees in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, the fees can increase when the delivery receipt arrives. */
     carrier_fees?: (string | null) | undefined;
-    /** Total charge for the message in USD. */
+    /** Total charge for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, a surcharge can be added when the delivery receipt arrives. */
     charge?: string | undefined;
     /** Message direction. Possible values are `outbound`, `inbound`. */
     direction?: string | undefined;

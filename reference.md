@@ -382,6 +382,7 @@ await client.sipTrunks.create({
     ip_restrict: false,
     didinfo_enabled: true,
     call_restrict: true,
+    cost_limit: true,
     channels_restrict: false,
     rewrite_enabled: true,
     transcription_enabled: true,
@@ -5065,7 +5066,7 @@ await client.smsAndMms.messages.list({
 <dl>
 <dd>
 
-Sends an SMS or MMS message. MMS is supported for U.S. numbers only. Track delivery using the returned `message_id` and the message status callback. The recipient must be opted in to receive messages from the account; sending to an opted-out number fails. Each message is charged to the account balance; `charge` in the response shows the amount.
+Sends an SMS or MMS message. MMS is supported for U.S. numbers only. Track delivery using the returned `message_id` and the message status callback. The recipient must be opted in to receive messages from the account; sending to an opted-out number fails. Each message is charged to the account balance; `charge` in the response is `0.0` until the message is sent, so read the amount from the message later.
 </dd>
 </dl>
 </dd>

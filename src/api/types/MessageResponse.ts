@@ -23,7 +23,7 @@ export interface MessageResponse {
     status: Wavix.MessageDeliveryStatus;
     /** Number of SMS segments. Always 1 for MMS. */
     segments: number;
-    /** Total charge for the message in USD. */
+    /** Total charge for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, a surcharge can be added when the delivery receipt arrives. */
     charge: string;
     /** Date and time the message was accepted in ISO 8601 format. */
     submitted_at: string;
@@ -36,6 +36,6 @@ export interface MessageResponse {
     delivered_at: string | null;
     /** Human-readable error message. */
     error_message: string | null;
-    /** Mobile carrier fees in USD. */
+    /** Mobile carrier fees in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, the fees can increase when the delivery receipt arrives. */
     carrier_fees?: (string | null) | undefined;
 }

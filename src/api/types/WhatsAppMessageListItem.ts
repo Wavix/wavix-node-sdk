@@ -31,6 +31,8 @@ export interface WhatsAppMessageListItem {
     from: string;
     /** For `outbound` messages, the recipient's phone number. For `inbound`, the phone number of your sender that received it. */
     to: string;
+    /** For `inbound` messages, the WhatsApp username of the sender, when the sender has one. Absent otherwise. It can change, so identify the sender by `from`. */
+    username?: string | undefined;
     /** Country of the customer's phone number, as an ISO 3166-1 alpha-2 code, or `null` if the country can't be determined from the number. */
     country: string | null;
     /** Date and time the message was created, in ISO 8601 format. */

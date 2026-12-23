@@ -14,6 +14,8 @@ export interface WhatsAppMessageReceivedEventData {
     to: string;
     /** Name on the contact's WhatsApp profile, or null when the provider doesn't report it. */
     profile_name: string | null;
+    /** WhatsApp username of the person who sent the message. Present only when the sender has a username. It can change or be removed, so identify the sender by `from`. */
+    username?: string | undefined;
     content: Wavix.WhatsAppInboundContent;
     /** The message this message replies to, or null when it isn't a reply. */
     context: Wavix.WhatsAppInboundContext | null;
